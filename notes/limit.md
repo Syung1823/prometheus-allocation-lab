@@ -1,0 +1,2 @@
+# Team limit • strict crossing
+Classify the Iris charge against a 550 cent limit. A charge strictly above the limit requires review. At or below the limit it clears. For uncertain evidence, report both endpoints with concrete premium counts. If the endpoints give different answers, hold the decision and request the Iris premium count. Do not infer a split from the invoice amount or from a verified receipt.

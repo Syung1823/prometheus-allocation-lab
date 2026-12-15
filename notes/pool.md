@@ -1,0 +1,2 @@
+# Shared invoice • split evidence
+Two teams, Iris and Reed, each consumed 100 synthetic write units. The batch contains 90 premium units, the rest standard. Standard costs 3 cents and premium 8 cents. The batch invoice is 1050 cents. The export omitted each team's premium count. Nothing else was charged or rounded. Neither team's charge can be recovered by dividing the invoice in half. Ask the host to bound both allocations before taking any budget action.

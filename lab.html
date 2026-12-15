@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Who crossed the budget? · Allocation lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#192f31;font:17px/1.48 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:4vh 5vw 30px}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{font: bold 12px monospace;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid #adc2bb;padding-bottom:14px}
+h1{font:normal clamp(35px,5vw,55px)/1.05 Georgia,serif;margin:26px 0 15px;letter-spacing:-.03em}
+section{background:white;padding:clamp(15px,3vw,28px);border-radius:12px;border:1px solid #cad6cc;margin:22px 0}
+p{margin:10px 0}button{font:inherit;border:1px solid #527673;background:white;color:#124540;padding:8px 12px;border-radius:6px;cursor:pointer}
+button:hover,button.primary{background:#14594f;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ab5320}
+#bar{height:22px;background:#dfa743;border-radius:4px;overflow:hidden;margin:8px 0}
+#iris{height:100%;background:#15685a}strong{font-variant-numeric:tabular-nums}
+input{margin:12px 0;width:100%;accent-color:#15685a}small,.small{font-size:14px;color:#405654}
+#verdict{font:bold 18px monospace;letter-spacing:.04em}
+aside{border-left:4px solid #15685a;padding-left:16px;margin:20px 0}
+footer{border:0;border-top:1px solid #adc2bb;padding-top:16px;letter-spacing:0}a{color:#15594e}
+@media(max-width:480px){button{font-size:14px;padding:8px}.row{gap:4px}}
+</style>
+<main>
+<header><span>Allocation lab</span><span>01 / Shared costs</span></header>
+<h1>Who crossed the budget?</h1>
+<p>Iris and Reed wrote 100 units each. Of those 200 units, 90 cost 8¢ each and the rest cost 3¢. The invoice lost the split. Does Iris owe more than $5.50?</p>
+<section>
+<div class="row"><strong id="mode">Try a possible split</strong><strong>Total &nbsp; $10.50</strong></div>
+<p><label for="count">Iris premium units &nbsp; <strong id="x"></strong></label></p>
+<input id="count" type="range" min="0" max="90" value="45" step="1">
+<div class="row"><span>Iris &nbsp; <strong id="a"></strong></span><span>Reed &nbsp; <strong id="b"></strong></span></div>
+<div id="bar"><div id="iris"></div></div>
+<p id="what" aria-live="polite"></p>
+<div class="row"><button id="edge">At limit</button><button id="reveal" class="primary">Reveal counter</button><button id="reset">Reset</button></div>
+</section>
+<aside aria-live="polite"><div id="verdict"></div><p id="why"></p></aside>
+<p class="small">A host can verify the three Knolo receipts offline with replay.py. This page illustrates the arithmetic independently. No data leaves your browser.</p>
+<footer><a href="notes/pool.md">Invoice</a><a href="notes/limit.md">Limit policy</a><a href="notes/retest.md">Correction</a><span>Synthetic data</span></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const money = n => '$'+(n/100).toFixed(2);
+function show(count, known=false){
+  const amount = 300 + count * 5;
+  el('count').value = count;
+  el('count').disabled = el('edge').disabled = el('reveal').disabled = known;
+  el('mode').textContent = known ? 'Counter supplied' : 'Try a possible split';
+  el('x').textContent = count;
+  el('a').textContent = money(amount);
+  el('b').textContent = money(1050-amount);
+  el('iris').style.width = (100*amount/1050)+'%';
+  el('what').textContent = (known?'Confirmed':'In this split') + ', Iris ' +
+    (amount>550?'exceeds the limit.':amount===550?'lands exactly on the limit and clears.':'clears the limit.');
+  el('verdict').textContent = known ? 'REVIEW' : 'HOLD';
+  el('why').textContent = known ?
+    'Iris used 51 premium units and Reed used 39. One bit would have settled the decision. Did Iris use at least 51 premium units?' :
+    'All 91 splits fit the same invoice. Iris could owe $3.00 to $7.50. Moving the slider changes the example while the evidence stays the same.';
+}
+el('count').oninput = e => show(Number(e.target.value));
+el('edge').onclick = () => show(50);
+el('reveal').onclick = () => show(51,true);
+el('reset').onclick = () => show(45);
+show(45);
+</script></html>
